@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gemini-neon-world-execute-me"
+version = "1.0.0"
+description = "Gemini Neon 眼中的 world.execute(me); — 纯终端 24-bit TrueColor ASCII / Braille 字符动画 MV (macOS / Linux / Windows)"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Evan (OiCkilL)", email = "oickill@hotmail.com" },
+]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Environment :: Console",
+    "Topic :: Multimedia :: Video :: Display",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/OiCkilL/gemini-neon-world-execute-me"
+Repository = "https://github.com/OiCkilL/gemini-neon-world-execute-me"
+Issues = "https://github.com/OiCkilL/gemini-neon-world-execute-me/issues"
+Releases = "https://github.com/OiCkilL/gemini-neon-world-execute-me/releases"
+
+[project.optional-dependencies]
+audio = ["pygame>=2.5"]
+build-data = ["numpy>=1.24"]
+
+[project.scripts]
+world-execute-me = "ascii_mv.player:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["ascii_mv*"]
+
+[tool.setuptools.package-data]
+ascii_mv = ["data/*", "audio_clock.swift"]
